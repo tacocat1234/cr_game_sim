@@ -168,8 +168,7 @@ class EvolutionValkyrieSpecialAttackEntity(AOEAttackEntity):
             side=side,
             damage=damage,
             lifespan=0.5,
-            position=position,
-            splash_radius=self.SPLASH_RADIUS
+            position=position
         )
 
         self.ctd = ctd

@@ -62,8 +62,6 @@ class EffectManager:
         effect.on_apply(self.owner)
 
     def dispatch(self, event: str, *args, **kwargs) -> None: #braodcast event happening down to all effects in this manager, ex. self.effects.dispatch('on_tick', dt)
-        # Snapshot so effects can safely remove themselves
-        # or add other effects while an event is running.
         for effect in tuple(self.effects):
             if not effect.expired:
                 getattr(effect, event)(self.owner, *args, **kwargs)
@@ -110,7 +108,7 @@ class PositionTarget(Target):
     def get_position(self) -> Vector2:
         return self._position
 
-    def is_valid_target(self, require_grounded: bool =False) -> bool:
+    def is_valid_target(self, require_grounded: bool = False) -> bool:
         return True #should always be valid, since entity can always walk to position
 
 class EntityTarget(Target):

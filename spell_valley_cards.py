@@ -361,7 +361,7 @@ class BombTower(Building):
         self.level = level
 
     def attack(self):
-        return BombTowerAttackEntity(self.side, self.hit_damage, self.position, self.target.position)
+        return BombTowerAttackEntity(self.side, self.hit_damage, self.position, copy.deepcopy(self.target.position))
     
 class BombTowerDeathBombAttackEntity(AOEAttackEntity):
     SPLASH_RADIUS = 3
